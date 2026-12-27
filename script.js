@@ -389,3 +389,34 @@ function initLogosCarousel() {
     fadeWidth: 120
   });
 }
+const items = Array.from(grid.querySelectorAll('.review-card'), (card, i) => {
+    const text = card.querySelector('.review-card__text');
+    if (!text) return null;
+
+    text.id = text.id || `review-text-${i + 1}`;
+    text.classList.add('is-clamped');
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'review-card__toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', text.id);
+    text.after(btn);
+
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      text.classList.toggle('is-clamped', !open);
+      btn.textContent = open ? labels().less : labels().more;
+    });
+
+    return { text, btn };
+  }).filter(Boolean);
+
+  // Le bouton n'apparaît que si le texte est réellement coupé
+  function checkOverflow() {
+    items.forEach(({ text, btn }) => {
+      if (btn.getAttribute('aria-expanded') === 'true') return;
+      btn.hidden = text.scrollHeight <= text.clientHeight + 1;
+    });
+  }
