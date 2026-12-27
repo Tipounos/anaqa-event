@@ -389,6 +389,8 @@ function initLogosCarousel() {
     fadeWidth: 120
   });
 }
+const grid = document.querySelector('.reviews__grid');
+
 const items = Array.from(grid.querySelectorAll('.review-card'), (card, i) => {
     const text = card.querySelector('.review-card__text');
     if (!text) return null;
