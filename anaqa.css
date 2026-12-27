@@ -1,0 +1,61 @@
+/* Thème ANAQA EVENT : à charger après style.css */
+@font-face{font-family:'The Seasons';src:url(assets/fonts/TheSeasons.woff2) format('woff2');font-display:swap}
+:root{
+ --color-ink:#2b2630;--color-ink-light:#453d4c;--color-text:#2b2630;--color-text-muted:#6d6572;
+ --color-cream:#faf6f5;--color-cream-dark:#eee5ee;--color-surface:#fff;
+ --color-gold:#c8a2c8;--color-gold-dark:#8f6e5d;--color-gold-light:#8f6e5d;--color-burgundy:#8f6e5d;
+ --font-display:'The Seasons','Cormorant Garamond',serif;--font-body:'Montserrat',sans-serif;
+}
+.eyebrow--on-dark,.contact .eyebrow{color:#c8a2c8}
+.approach__signature{font-family:'Allura',cursive;font-style:normal;font-size:2rem}
+.logo-ph{display:block;width:130px;text-align:center;font:italic 1.3rem var(--font-display);opacity:.55}
+
+/* En-tête transparent, puis clair au défilement */
+.site-header{background:transparent;border:0;backdrop-filter:none;color:#fff;transition:background .2s,color .2s}
+.site-header.is-scrolled,.site-header:has(.main-nav.is-open){background:var(--color-cream);color:var(--color-ink)}
+.brand{font:italic 1.8rem 'Cormorant Garamond',serif}
+.icon-link{display:flex;padding:8px}
+.icon-link svg,.site-footer__socials svg,.whatsapp-float svg{width:26px;height:26px;fill:none}
+.burger{display:flex;width:44px;gap:8px;padding:8px 0}
+.burger__bar{height:1px;background:currentColor}
+.burger[aria-expanded=true] .burger__bar:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.burger[aria-expanded=true] .burger__bar:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
+.main-nav{position:absolute;top:100%;inset-inline:0;background:var(--color-cream);color:var(--color-ink);opacity:0;visibility:hidden;transform:none;transition:.2s}
+.main-nav.is-open{opacity:1;visibility:visible}
+.main-nav__list{flex-direction:column;align-items:center;gap:1rem;padding:2rem}
+
+/* Hero */
+.hero--anaqa{flex-direction:column;justify-content:flex-start;min-height:100svh;padding:var(--header-height) 24px 72px;color:#fff;background:#6f6270}
+.hero--anaqa .hero__image{filter:none;object-position:center}
+.hero--anaqa .hero__overlay{background:linear-gradient(rgba(43,38,48,.5),rgba(43,38,48,.4) 65%,rgba(250,246,245,.85))}
+.hero__insta{position:absolute;z-index:2;top:calc(var(--header-height) + 8px);right:max(24px,calc((100% - var(--container-width))/2 + 32px))}
+.hero--anaqa .hero__content{margin-block:auto;padding:0}
+.hero--anaqa .hero__title{font:italic 400 clamp(2.6rem,7vw,4.8rem)/1.15 'Cormorant Garamond',serif;margin:0 0 2rem}
+.hero__tagline{text-transform:uppercase;letter-spacing:.2em;font-weight:300;font-size:clamp(.9rem,2vw,1.15rem);margin-bottom:1.5rem}
+.hero__text{max-width:52ch;margin:auto;font-weight:300}
+.hero--anaqa{padding-bottom:160px}
+.hero--anaqa .hero__overlay{background:linear-gradient(rgba(43,38,48,.55),rgba(43,38,48,.4) 55%,rgba(250,246,245,.55) 80%,var(--color-cream) 97%)}
+
+/* Indicateur de scroll (passe derrière le bouton fixe) */
+.scroll-hint{position:absolute;z-index:2;bottom:12px;left:50%;translate:-50%;display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.2em;font-size:.7rem}
+.scroll-hint::before{content:"";width:1px;height:64px;background:var(--color-gold-dark)}
+
+/* CTA fixe */
+.hero__cta{position:fixed;z-index:450;bottom:calc(28px + env(safe-area-inset-bottom,0px));left:50%;translate:-50%;width:max-content;max-width:calc(100% - 32px);background:var(--color-gold-dark);color:#fff;padding:1rem 2rem;border-radius:999px;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;text-align:center;box-shadow:var(--shadow-strong)}
+.whatsapp-float{bottom:7rem}
+.site-footer{padding-bottom:8rem}
+
+/* Version PC */
+@media (min-width:961px){
+ .header__actions{display:none}
+ .main-nav{position:absolute;top:0;height:100%;left:auto;right:max(2rem,calc((100% - var(--container-width))/2 + 2rem));display:flex;align-items:center;background:none;color:inherit;opacity:1;visibility:visible}
+ .main-nav__list{flex-direction:row;gap:2.2rem;padding:0}
+ .main-nav__link{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem}
+ .main-nav__list li:last-child a{display:block;border:1px solid currentColor;border-radius:999px;padding:.6rem 1.4rem}
+ .main-nav__list li:last-child a::after{display:none}
+ .hero__insta{right:4vw}
+ .hero--anaqa .hero__title{font-size:clamp(3rem,4vw,4.5rem)}
+ .hero__tagline{font-size:1rem}
+ .hero__text{font-size:.9rem;max-width:56ch}
+ .whatsapp-float{bottom:1.5rem}
+}
