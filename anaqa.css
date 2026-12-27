@@ -30,8 +30,8 @@
 .hero--anaqa .hero__overlay{background:linear-gradient(rgba(43,38,48,.5),rgba(43,38,48,.4) 65%,rgba(250,246,245,.85))}
 .hero__insta{position:absolute;z-index:2;top:calc(var(--header-height) + 8px);right:max(24px,calc((100% - var(--container-width))/2 + 32px))}
 .hero--anaqa .hero__content{margin-block:auto;padding:0}
-.hero--anaqa .hero__title{font:italic 400 clamp(2.6rem,7vw,4.8rem)/1.15 'Cormorant Garamond',serif;margin:0 0 2rem}
-.hero__tagline{text-transform:uppercase;letter-spacing:.2em;font-weight:300;font-size:clamp(.9rem,2vw,1.15rem);margin-bottom:1.5rem}
+.hero--anaqa .hero__title{font:italic 400 clamp(1.6rem,4vw,2.8rem) 'Cormorant Garamond',serif;margin:0 0 2rem}
+.hero__tagline{text-transform:uppercase;letter-spacing:.2em;font-weight:300;margin-bottom:1.5rem}
 .hero__text{max-width:52ch;margin:auto;font-weight:300}
 .hero--anaqa{padding-bottom:160px}
 .hero--anaqa .hero__overlay{background:linear-gradient(rgba(43,38,48,.55),rgba(43,38,48,.4) 55%,rgba(250,246,245,.55) 80%,var(--color-cream) 97%)}
@@ -55,7 +55,49 @@
  .main-nav__list li:last-child a::after{display:none}
  .hero__insta{right:4vw}
  .hero--anaqa .hero__title{font-size:clamp(3rem,4vw,4.5rem)}
- .hero__tagline{font-size:1rem}
- .hero__text{font-size:.9rem;max-width:56ch}
+ .hero__text{max-width:56ch}
  .whatsapp-float{bottom:1.5rem}
+}
+
+/* ===== Retour client : touche de violet + hero calé sur la référence ===== */
+:root{--violet:#6e4b73;--violet-fonce:#3f2d44;--lilas-pale:#f0e6f0}
+
+/* Violet, avec mesure */
+.eyebrow,.card__title,.card__link,.approach__signature,.reviews .eyebrow{color:var(--violet)}
+.instagram,.reviews{background:var(--lilas-pale)}
+.contact,.site-footer{background:var(--violet-fonce)}
+.btn--gold{background:var(--violet)}
+.btn--gold:hover{background:var(--violet-fonce)}
+.contact .btn--gold{background:#c8a2c8;color:#2b2630}
+.hero__cta{background:var(--violet)}
+.scroll-hint::before{background:var(--violet)}
+.hero--anaqa .hero__overlay{background:linear-gradient(rgba(52,36,58,.58),rgba(63,45,68,.4) 55%,rgba(240,230,240,.55) 80%,var(--color-cream) 97%)}
+
+/* Hero : mobile */
+.brand{font-size:1.25rem}
+.hero--anaqa .hero__title{font-size:1.8rem;line-height:1.3;margin-bottom:1.5rem;max-width:12em;margin-inline:auto}
+.hero__tagline{font-size:clamp(.85rem, 1.4vw, 1.05rem);letter-spacing:.2em;color:rgba(255,255,255,.75);margin-bottom:1.25rem}
+.hero__text{font-size:clamp(.72rem, 1vw, .85rem);line-height:1.7;max-width:31em;color:rgba(255,255,255,.85)}
+.hero__cta{font-size:.75rem;padding:.85rem 1.6rem;letter-spacing:.12em}
+
+/* Hero : PC (tailles relevées sur la capture) */
+@media (min-width:961px){
+ :root{--header-height:100px}
+ .header__inner{max-width:calc(1112px + 4rem)}
+ .brand{font-size:23px}
+ .main-nav{right:max(2rem,calc((100% - 1112px)/2))}
+ .main-nav__list{gap:36px}
+ .main-nav__link{font-size:13px;letter-spacing:.1em}
+ .main-nav__list li:last-child a{padding:8px 17px}
+ .hero__insta{right:88px;top:104px}
+ .hero__insta svg{width:20px;height:20px}
+ .hero--anaqa .hero__title{font-size:56px;line-height:1.2;max-width:none;margin-bottom:28px}
+ .hero__tagline{font-size:16px;letter-spacing:.18em;margin-bottom:20px}
+ .hero__text{font-size:13.5px;line-height:23px;max-width:460px}
+ .hero__cta{font-size:13px;padding:0 29px;height:51px;display:flex;align-items:center;gap:12px;bottom:28px}
+}
+
+.hero__insta svg, .icon-link svg {
+    width: 22px;
+    height: 22px;
 }
