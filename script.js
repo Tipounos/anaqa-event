@@ -391,6 +391,12 @@ function initLogosCarousel() {
 }
 const grid = document.querySelector('.reviews__grid');
 
+  const LABELS = {
+    fr: { more: 'Voir plus', less: 'Voir moins', prev: 'Avis précédent', next: 'Avis suivant' },
+    en: { more: 'Read more', less: 'Read less', prev: 'Previous review', next: 'Next review' },
+  };
+  const labels = () => LABELS[document.documentElement.lang] || LABELS.fr;
+
 const items = Array.from(grid.querySelectorAll('.review-card'), (card, i) => {
     const text = card.querySelector('.review-card__text');
     if (!text) return null;
@@ -422,3 +428,67 @@ const items = Array.from(grid.querySelectorAll('.review-card'), (card, i) => {
       btn.hidden = text.scrollHeight <= text.clientHeight + 1;
     });
   }
+
+
+if (grid) {
+  const LABELS = {
+    fr: {
+      more: "Voir plus",
+      less: "Voir moins"
+    },
+    en: {
+      more: "Read more",
+      less: "Read less"
+    }
+  };
+
+  const labels = () =>
+    LABELS[document.documentElement.lang] || LABELS.fr;
+
+  const items = Array.from(
+    grid.querySelectorAll(".review-card")
+  ).map((card, i) => {
+    const text = card.querySelector(".review-card__text");
+
+    if (!text) return null;
+
+    text.id = text.id || `review-text-${i + 1}`;
+    text.classList.add("is-clamped");
+
+    const btn = document.createElement("button");
+
+    btn.type = "button";
+    btn.className = "review-card__toggle";
+    btn.textContent = labels().more;
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", text.id);
+
+    text.after(btn);
+
+    btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+
+      btn.setAttribute("aria-expanded", String(open));
+      text.classList.toggle("is-clamped", !open);
+
+      btn.textContent = open
+        ? labels().less
+        : labels().more;
+    });
+
+    return { text, btn };
+  }).filter(Boolean);
+
+  function checkOverflow() {
+    items.forEach(({ text, btn }) => {
+      if (btn.getAttribute("aria-expanded") === "true") return;
+
+      btn.hidden =
+        text.scrollHeight <= text.clientHeight + 1;
+    });
+  }
+
+  checkOverflow();
+
+  window.addEventListener("resize", checkOverflow);
+}

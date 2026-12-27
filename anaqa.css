@@ -16,7 +16,7 @@
 .brand{font:italic 1.8rem 'Cormorant Garamond',serif}
 .icon-link{display:flex;padding:8px}
 .icon-link svg,.site-footer__socials svg,.whatsapp-float svg{width:26px;height:26px;fill:none}
-.burger{display:flex;width:44px;gap:8px;padding:8px 0}
+.burger{display:flex;width:28px;gap:8px;padding:8px 0}
 .burger__bar{height:1px;background:currentColor}
 .burger[aria-expanded=true] .burger__bar:nth-child(1){transform:translateY(9px) rotate(45deg)}
 .burger[aria-expanded=true] .burger__bar:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
@@ -99,4 +99,41 @@
 .hero__insta svg, .icon-link svg {
     width: 22px;
     height: 22px;
+}
+
+/* Avis : système voir plus / voir moins */
+.review-card__text.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+
+.review-card__toggle {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--violet);
+  font-family: var(--font-body);
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity .2s ease;
+}
+
+.review-card__toggle:hover {
+  opacity: .7;
+}
+
+.review-card__toggle[hidden] {
+  display: none;
+}
+
+.review-card__toggle:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 4px;
+  border-radius: 2px;
 }

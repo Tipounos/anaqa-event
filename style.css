@@ -425,7 +425,7 @@ input:focus-visible {
   display: none;
   flex-direction: column;
   gap: 5px;
-  width: 26px;
+  width: 18px;
   padding: 4px;
 }
 
@@ -2999,4 +2999,27 @@ ol.process {
 
 .lang-switch__sep {
   opacity: 0.4 !important;
+}
+
+.review-card__text.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5; /* nombre de lignes avant « Voir plus » */
+  line-clamp: 5;
+  overflow: hidden;
+}
+
+.review-card__toggle {
+  margin-top: var(--space-sm);
+  padding: 0.25em 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-gold-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.review-card__toggle[hidden],
+.reviews__arrow[hidden] {
+  display: none;
 }
