@@ -27,7 +27,6 @@
 /* Hero */
 .hero--anaqa{flex-direction:column;justify-content:flex-start;min-height:100svh;padding:var(--header-height) 24px 72px;color:#fff;background:#6f6270}
 .hero--anaqa .hero__image{filter:none;object-position:center}
-.hero--anaqa .hero__overlay{background:linear-gradient(rgba(43,38,48,.5),rgba(43,38,48,.4) 65%,rgba(250,246,245,.85))}
 .hero__insta{position:absolute;z-index:2;top:calc(var(--header-height) + 8px);right:max(24px,calc((100% - var(--container-width))/2 + 32px))}
 .hero--anaqa .hero__content{margin-block:auto;padding:0}
 .hero--anaqa .hero__title{font:italic 400 clamp(1.6rem,4vw,2.8rem) 'Cormorant Garamond',serif;margin:0 0 2rem}
